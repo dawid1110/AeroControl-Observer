@@ -1,0 +1,37 @@
+test_cardinal (test_geometry.GeometryTests.test_cardinal) ... ok
+test_height_distance_and_elevation (test_geometry.GeometryTests.test_height_distance_and_elevation) ... ok
+test_invalid (test_geometry.GeometryTests.test_invalid) ... ok
+test_mask (test_geometry.GeometryTests.test_mask) ... ok
+test_view (test_geometry.GeometryTests.test_view) ... ok
+test_wrap (test_geometry.GeometryTests.test_wrap) ... ok
+test_zenith (test_geometry.GeometryTests.test_zenith) ... ok
+test_age (test_observer.TestCore.test_age) ... ok
+test_confirm_duplicate_and_old (test_observer.TestCore.test_confirm_duplicate_and_old) ... ok
+test_cpa (test_observer.TestCore.test_cpa) ... ok
+test_descending (test_observer.TestCore.test_descending) ... ok
+test_expiry (test_observer.TestCore.test_expiry) ... ok
+test_ground (test_observer.TestCore.test_ground) ... ok
+test_high (test_observer.TestCore.test_high) ... ok
+test_invalid (test_observer.TestCore.test_invalid) ... ok
+test_long_eta (test_observer.TestCore.test_long_eta) ... ok
+test_miss (test_observer.TestCore.test_miss) ... ok
+test_receding (test_observer.TestCore.test_receding) ... ok
+test_retry_after (test_observer.TestCore.test_retry_after) ... ok
+test_rules (test_observer.TestCore.test_rules) ... ok
+test_stale (test_observer.TestCore.test_stale) ... ok
+test_turn_resets (test_observer.TestCore.test_turn_resets) ... ok
+test_unknown (test_observer.TestCore.test_unknown) ... ok
+test_cancel (test_observer.TestStore.test_cancel) ... ok
+test_dedup_restart (test_observer.TestStore.test_dedup_restart) ... ok
+test_delivery_retry (test_observer.TestStore.test_delivery_retry) ... ok
+test_demo_never_sent (test_observer.TestStore.test_demo_never_sent) ... ok
+test_expire (test_observer.TestStore.test_expire) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.145s
+
+OK
+PASS: HTTP dashboard, status, five synthetic tracks, durable demo alerts, no outbound delivery
+PASS: LIVE blocked without explicit configuration and approval
+PASS: HA HTTP POST to simulated endpoint; stable notification tag and authorization header
+PASS: Chromium set_content UI concept; selection, advance, reset, direction, 360/768/1366 px no horizontal overflow; no JS exceptions

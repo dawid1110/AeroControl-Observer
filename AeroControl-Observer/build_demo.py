@@ -1,0 +1,8 @@
+from pathlib import Path
+root=Path(__file__).parent
+p=(root/'observer/dashboard.html').read_text()
+start=p.index('/* OFFLINE_INSERT */')
+end=p.index('</script>',start)
+js='''$('demoControls').style.display='flex';let t=80,paused=false,history=[],seen=new Set();const rules={radius_m:2000,max_agl_m:2000,lead_s:120};function sim(){const predictions=[];const rows=[[105,450,90,900,'B789','widebody'],[95,-1300,90,1550,'A320','passenger'],[120,3500,90,1000,'B738','passenger'],[230,600,90,9000,'B77W','cargo'],[85,-700,0,1100,'E190','passenger']];rows.forEach(([speed,offset,track,height,type,category],i)=>{let phase=(t+i*41)%360,d=-18000+speed*phase,eta=-d/speed;if(eta<0||eta>300)return;let p={hex:'demo'+i,callsign:'DEMO0'+(i+1),type,category,eta_s:eta,cpa_m:Math.abs(offset),height_m:height,alt_ref:'geometric',vertical_known:true,x:track===90?d:offset,y:track===90?offset:d,cpa_x:track===90?0:offset,cpa_y:track===90?offset:0,track,qualifies:Math.abs(offset)<=rules.radius_m&&height<=rules.max_agl_m};p.ready=p.qualifies&&eta<=rules.lead_s;predictions.push(p);let key=i+':'+Math.floor((t+i*41)/360);if(p.ready&&!seen.has(key)){seen.add(key);history.unshift({...p,status:'demo',created:Date.now()/1000})}});render({mode:'demo',source:'offline simulation',tracked:rows.length,predictions:predictions.sort((a,b)=>a.eta_s-b.eta_s),history:history.slice(0,50),archive:'memory',delivery:'no outbound calls',rules})} $('restart').onclick=()=>{t=80;history=[];seen.clear();sim()};$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'Wznów':'Pauza'};$('advance').onclick=()=>{t+=30;sim()};sim();setInterval(()=>{if(!paused){t+=1;sim()}},1000);'''
+p=p[:start]+js+p[end:]
+(root/'AeroControl-Observer-DEMO.html').write_text(p)
