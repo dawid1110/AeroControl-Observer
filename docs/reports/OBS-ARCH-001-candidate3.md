@@ -1,0 +1,14 @@
+# OBS-ARCH-001 — candidate 3, persistence and provider budget
+
+Base: candidate2 archive verified against its SHA256SUMS; user's Vite hotfix and successful CI are reported by user, not independently inspected. This is an additive patch only; no frontend files, lockfile, workflows or requirements are included. No agents invoked.
+
+## Implementation
+- `observer/v1/migrations.py`: versioned DEMO schema migrations 1–3, WAL, FULL sync, foreign keys, transactional upgrade from the unversioned candidate2 schema, rejection of newer schema versions. This is not a migration of the legacy production database. Multiple local connections serialize writes with BEGIN IMMEDIATE.
+- `observer/v1/outbox.py`: existing enqueue and due API maintained; claim returns persisted attempt number, token and expiry-bounded lease. ACK/retry requires the current unexpired token; abandoned claims become eligible after lease expiry; TTL prevents further claims. Caller provides trusted server timestamps. Retry delay policy and outbound transport are deliberately external. No guarantee of exactly-once external delivery; an ACK lost after delivery can lead to another attempt. Recipient encounter identity across overlapping sectors remains to be implemented upstream.
+- `observer/v1/provider_budget.py`: shared SQLite reservation ledger per configured provider; minimum interval, conservative rolling 24-hour quota, persisted backoff, nondecreasing observed clock, no reset on reconfigure, serialized concurrent reservations. Reservations count even when the subsequent request fails or process stops. The adapter must reserve before each actual request and interpret provider Retry-After; no live provider call, cache, overlap scheduler, source failover or HTTP integration exists here. Quotas are not hardcoded; verify provider terms before configuration. No protection from separate databases or unrelated applications using the same IP/key.
+
+## Local verification
+Python 3.13.5: 43/43 tests PASS (32 baseline + 11 new), legacy HTTP smoke and simulated HA HTTP smoke PASS. New tests: migration of existing rows, migration failure, newer schema refusal, lease fencing, retry and TTL, close/reopen, concurrent claims and concurrent quota reservation using separate connections in threads, quota across connections, persisted backoff and clock regression, quota change. See raw log. No process-kill, power-loss, full backup/restore or network sender tests. Actual GitHub matrix, Python audit, browser and device tests, real ADS-B, production HA and Proxmox NOT RUN in this turn.
+
+## Open architecture gates
+Contract completeness and parity (prediction deltas, source freshness and stream semantics), production integration of queue/budget, lock/audit of Python dependencies and browser integration remain open. No merge authorization; HOLD LIVE and external access, NO-GO for release. OBS-01..15 are not accepted. The owner has chosen full scope before first deployment.
