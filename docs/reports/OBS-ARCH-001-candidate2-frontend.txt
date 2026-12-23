@@ -1,0 +1,46 @@
+
+> aerocontrol-observer-frontend@0.1.0 test
+> node --experimental-strip-types --test tests/*.test.mjs
+
+TAP version 13
+# (node:7305) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: snapshot and immutable delta
+ok 1 - snapshot and immutable delta
+  ---
+  duration_ms: 9.619491
+  type: 'test'
+  ...
+# Subtest: gaps, duplicate sequence and wrong stream reject
+ok 2 - gaps, duplicate sequence and wrong stream reject
+  ---
+  duration_ms: 0.869878
+  type: 'test'
+  ...
+# Subtest: no LIVE, malformed or duplicate aircraft
+ok 3 - no LIVE, malformed or duplicate aircraft
+  ---
+  duration_ms: 0.686489
+  type: 'test'
+  ...
+# Subtest: reject old positions, remove and reconnect
+ok 4 - reject old positions, remove and reconnect
+  ---
+  duration_ms: 0.318142
+  type: 'test'
+  ...
+# Subtest: local projection and dateline
+ok 5 - local projection and dateline
+  ---
+  duration_ms: 3.137156
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 287.197495

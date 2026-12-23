@@ -45,3 +45,6 @@ Follow Me requires fresh timestamp + accuracy and background feed beyond PWA whe
 Real frontend build and lockfile, Python 3.11/3.12 matrix, dependency audit, contract review,
 migration/retry/ACK, shared rate limiter, actual feature modules, device tests, Proxmox,
 independent Desmond QA. No production rollout or LIVE. All OBS-01..15 remain not accepted.
+
+## ADR-003 addendum: frontend architecture candidate 2
+React shell source, local-only Vite proxy, core TypeScript snapshot/delta validator, immutable aircraft merge, reconnect hook, radar SVG, responsive design tokens and theme switch implemented. The client validates the subset of wire fields it uses; full schema parity/code generation remains open. On deltas prediction data is cleared rather than showing potentially obsolete predictions because Delta v1 does not carry updated predictions. Stale source timestamps are labeled. No new LIVE or outbound path, no map provider, no PWA/Push, no GPS. Ownership: frontend/src/stream.ts and useStream.ts shared Architect; frontend/src/ui and radar UX/UI; frontend/src/main.tsx shared shell. No full build or browser validation until dependencies install. See frontend/README.md.

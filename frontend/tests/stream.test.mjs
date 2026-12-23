@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {applyMessage,project,ageSeconds} from '../src/stream.ts';
+const a={id:'a',lat:52,lon:21,alt_ref:'msl',observed_at:'2026-01-01T00:00:00Z',source:'synthetic'};
+const s={schema_version:1,mode:'demo',stream_id:'s',sequence:0,generated_at:a.observed_at,aircraft:[a],predictions:[],locations:[]};
+const d={schema_version:1,mode:'demo',stream_id:'s',base_sequence:0,sequence:1,upsert:[{...a,lat:53}],remove:[]};const snap=()=>applyMessage(null,{type:'snapshot',data:s});
+test('snapshot and immutable delta',()=>{const before=snap();const after=applyMessage(before,{type:'delta',data:d});assert.equal(after.aircraft[0].lat,53);assert.equal(before.aircraft[0].lat,52);assert.equal(after.sequence,1);});
+test('gaps, duplicate sequence and wrong stream reject',()=>{for(const bad of [{...d,sequence:2},{...d,base_sequence:1},{...d,stream_id:'x'}])assert.throws(()=>applyMessage(snap(),{type:'delta',data:bad}));assert.throws(()=>applyMessage(applyMessage(snap(),{type:'delta',data:d}),{type:'delta',data:d}));});
+test('no LIVE, malformed or duplicate aircraft',()=>{for(const bad of [{...s,mode:'live'},{...s,aircraft:[{...a,lat:99}]},{...s,aircraft:[a,a]},{...s,aircraft:[{...a,observed_at:'bad'}]}])assert.throws(()=>applyMessage(null,{type:'snapshot',data:bad}));});
+test('reject old positions, remove and reconnect',()=>{assert.throws(()=>applyMessage(snap(),{type:'delta',data:{...d,upsert:[{...a,observed_at:'2025-01-01T00:00:00Z'}]}}));assert.equal(applyMessage(snap(),{type:'delta',data:{...d,upsert:[],remove:['a']}}).aircraft.length,0);assert.equal(applyMessage(snap(),{type:'snapshot',data:{...s,stream_id:'new'}}).stream_id,'new');});
+test('local projection and dateline',()=>{assert.deepEqual(project(52,21,{lat:52,lon:21}),{x:0,y:0});assert.ok(Math.abs(project(0,-179.99,{lat:0,lon:179.99}).x-2223.9)<1);assert.equal(ageSeconds(a.observed_at,Date.parse(a.observed_at)+5000),5);});
