@@ -1,0 +1,498 @@
+{
+  "$defs": {
+    "Aircraft": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "callsign": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Callsign"
+        },
+        "registration": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Registration"
+        },
+        "type_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type Code"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "altitude_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Altitude M"
+        },
+        "alt_ref": {
+          "default": "unknown",
+          "enum": [
+            "msl",
+            "ellipsoid",
+            "barometric",
+            "unknown"
+          ],
+          "title": "Alt Ref",
+          "type": "string"
+        },
+        "speed_mps": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Speed Mps"
+        },
+        "track_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 360,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Track Deg"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "lat",
+        "lon",
+        "observed_at",
+        "source"
+      ],
+      "title": "Aircraft",
+      "type": "object"
+    },
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "accuracy_m": {
+          "minimum": 0,
+          "title": "Accuracy M",
+          "type": "number"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "gps",
+            "ha",
+            "static",
+            "demo"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "elevation_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elevation M"
+        },
+        "elevation_ref": {
+          "default": "unknown",
+          "enum": [
+            "msl",
+            "ellipsoid",
+            "unknown"
+          ],
+          "title": "Elevation Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lat",
+        "lon",
+        "accuracy_m",
+        "observed_at",
+        "source"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "profile",
+            "static",
+            "follow_me"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "fix": {
+          "$ref": "#/$defs/Fix"
+        },
+        "sectors": {
+          "items": {
+            "$ref": "#/$defs/Sector"
+          },
+          "title": "Sectors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "fix"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "Prediction": {
+      "additionalProperties": false,
+      "properties": {
+        "aircraft_id": {
+          "title": "Aircraft Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "sector_id": {
+          "title": "Sector Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "forecast",
+            "in_sector",
+            "invalid",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "entry_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry At"
+        },
+        "exit_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit At"
+        },
+        "cpa_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpa M"
+        },
+        "slant_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slant M"
+        },
+        "bearing_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 360,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bearing Deg"
+        },
+        "elevation_deg": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elevation Deg"
+        },
+        "uncertainty_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty S"
+        },
+        "source_age_s": {
+          "minimum": 0,
+          "title": "Source Age S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "aircraft_id",
+        "location_id",
+        "sector_id",
+        "state",
+        "source_age_s"
+      ],
+      "title": "Prediction",
+      "type": "object"
+    },
+    "Sector": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start_deg": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Start Deg",
+          "type": "number"
+        },
+        "end_deg": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "End Deg",
+          "type": "number"
+        },
+        "full_circle": {
+          "default": false,
+          "title": "Full Circle",
+          "type": "boolean"
+        },
+        "max_distance_m": {
+          "exclusiveMinimum": 0,
+          "title": "Max Distance M",
+          "type": "number"
+        },
+        "max_height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Height M"
+        },
+        "min_elevation_deg": {
+          "default": 0,
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Min Elevation Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "start_deg",
+        "end_deg",
+        "max_distance_m"
+      ],
+      "title": "Sector",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "mode": {
+      "const": "demo",
+      "default": "demo",
+      "title": "Mode",
+      "type": "string"
+    },
+    "stream_id": {
+      "title": "Stream Id",
+      "type": "string"
+    },
+    "sequence": {
+      "minimum": 0,
+      "title": "Sequence",
+      "type": "integer"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "aircraft": {
+      "items": {
+        "$ref": "#/$defs/Aircraft"
+      },
+      "title": "Aircraft",
+      "type": "array"
+    },
+    "predictions": {
+      "items": {
+        "$ref": "#/$defs/Prediction"
+      },
+      "title": "Predictions",
+      "type": "array"
+    },
+    "locations": {
+      "items": {
+        "$ref": "#/$defs/Location"
+      },
+      "title": "Locations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "stream_id",
+    "sequence",
+    "generated_at"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

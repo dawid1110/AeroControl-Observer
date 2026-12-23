@@ -1,0 +1,68 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "lat": {
+      "maximum": 90,
+      "minimum": -90,
+      "title": "Lat",
+      "type": "number"
+    },
+    "lon": {
+      "maximum": 180,
+      "minimum": -180,
+      "title": "Lon",
+      "type": "number"
+    },
+    "accuracy_m": {
+      "minimum": 0,
+      "title": "Accuracy M",
+      "type": "number"
+    },
+    "observed_at": {
+      "format": "date-time",
+      "title": "Observed At",
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "gps",
+        "ha",
+        "static",
+        "demo"
+      ],
+      "title": "Source",
+      "type": "string"
+    },
+    "elevation_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Elevation M"
+    },
+    "elevation_ref": {
+      "default": "unknown",
+      "enum": [
+        "msl",
+        "ellipsoid",
+        "unknown"
+      ],
+      "title": "Elevation Ref",
+      "type": "string"
+    }
+  },
+  "required": [
+    "lat",
+    "lon",
+    "accuracy_m",
+    "observed_at",
+    "source"
+  ],
+  "title": "Fix",
+  "type": "object"
+}

@@ -1,0 +1,214 @@
+{
+  "$defs": {
+    "Prediction": {
+      "additionalProperties": false,
+      "properties": {
+        "aircraft_id": {
+          "title": "Aircraft Id",
+          "type": "string"
+        },
+        "location_id": {
+          "title": "Location Id",
+          "type": "string"
+        },
+        "sector_id": {
+          "title": "Sector Id",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "forecast",
+            "in_sector",
+            "invalid",
+            "unknown"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "entry_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Entry At"
+        },
+        "exit_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exit At"
+        },
+        "cpa_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cpa M"
+        },
+        "slant_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slant M"
+        },
+        "bearing_deg": {
+          "anyOf": [
+            {
+              "exclusiveMaximum": 360,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bearing Deg"
+        },
+        "elevation_deg": {
+          "anyOf": [
+            {
+              "maximum": 90,
+              "minimum": -90,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elevation Deg"
+        },
+        "uncertainty_s": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uncertainty S"
+        },
+        "source_age_s": {
+          "minimum": 0,
+          "title": "Source Age S",
+          "type": "number"
+        }
+      },
+      "required": [
+        "aircraft_id",
+        "location_id",
+        "sector_id",
+        "state",
+        "source_age_s"
+      ],
+      "title": "Prediction",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "title": "Event Id",
+      "type": "string"
+    },
+    "encounter_id": {
+      "title": "Encounter Id",
+      "type": "string"
+    },
+    "aircraft_id": {
+      "title": "Aircraft Id",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "sector_id": {
+      "title": "Sector Id",
+      "type": "string"
+    },
+    "recipient_id": {
+      "title": "Recipient Id",
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "early",
+        "go_now",
+        "entered",
+        "cancelled"
+      ],
+      "title": "Stage",
+      "type": "string"
+    },
+    "revision": {
+      "minimum": 0,
+      "title": "Revision",
+      "type": "integer"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+    },
+    "state": {
+      "const": "demo",
+      "default": "demo",
+      "title": "State",
+      "type": "string"
+    },
+    "prediction": {
+      "$ref": "#/$defs/Prediction"
+    }
+  },
+  "required": [
+    "event_id",
+    "encounter_id",
+    "aircraft_id",
+    "location_id",
+    "sector_id",
+    "recipient_id",
+    "stage",
+    "revision",
+    "created_at",
+    "expires_at",
+    "prediction"
+  ],
+  "title": "Alert",
+  "type": "object"
+}

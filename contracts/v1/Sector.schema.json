@@ -1,0 +1,58 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "start_deg": {
+      "exclusiveMaximum": 360,
+      "minimum": 0,
+      "title": "Start Deg",
+      "type": "number"
+    },
+    "end_deg": {
+      "exclusiveMaximum": 360,
+      "minimum": 0,
+      "title": "End Deg",
+      "type": "number"
+    },
+    "full_circle": {
+      "default": false,
+      "title": "Full Circle",
+      "type": "boolean"
+    },
+    "max_distance_m": {
+      "exclusiveMinimum": 0,
+      "title": "Max Distance M",
+      "type": "number"
+    },
+    "max_height_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Max Height M"
+    },
+    "min_elevation_deg": {
+      "default": 0,
+      "maximum": 90,
+      "minimum": -90,
+      "title": "Min Elevation Deg",
+      "type": "number"
+    }
+  },
+  "required": [
+    "id",
+    "start_deg",
+    "end_deg",
+    "max_distance_m"
+  ],
+  "title": "Sector",
+  "type": "object"
+}

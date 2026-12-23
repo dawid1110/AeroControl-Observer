@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "Fix": {
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Lon",
+          "type": "number"
+        },
+        "accuracy_m": {
+          "minimum": 0,
+          "title": "Accuracy M",
+          "type": "number"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "gps",
+            "ha",
+            "static",
+            "demo"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "elevation_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Elevation M"
+        },
+        "elevation_ref": {
+          "default": "unknown",
+          "enum": [
+            "msl",
+            "ellipsoid",
+            "unknown"
+          ],
+          "title": "Elevation Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "lat",
+        "lon",
+        "accuracy_m",
+        "observed_at",
+        "source"
+      ],
+      "title": "Fix",
+      "type": "object"
+    },
+    "Sector": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "start_deg": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "Start Deg",
+          "type": "number"
+        },
+        "end_deg": {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "title": "End Deg",
+          "type": "number"
+        },
+        "full_circle": {
+          "default": false,
+          "title": "Full Circle",
+          "type": "boolean"
+        },
+        "max_distance_m": {
+          "exclusiveMinimum": 0,
+          "title": "Max Distance M",
+          "type": "number"
+        },
+        "max_height_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Height M"
+        },
+        "min_elevation_deg": {
+          "default": 0,
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Min Elevation Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "start_deg",
+        "end_deg",
+        "max_distance_m"
+      ],
+      "title": "Sector",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "profile",
+        "static",
+        "follow_me"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "fix": {
+      "$ref": "#/$defs/Fix"
+    },
+    "sectors": {
+      "items": {
+        "$ref": "#/$defs/Sector"
+      },
+      "title": "Sectors",
+      "type": "array"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "fix"
+  ],
+  "title": "Location",
+  "type": "object"
+}

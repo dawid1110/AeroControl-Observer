@@ -1,0 +1,134 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "aircraft_id": {
+      "title": "Aircraft Id",
+      "type": "string"
+    },
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "sector_id": {
+      "title": "Sector Id",
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "forecast",
+        "in_sector",
+        "invalid",
+        "unknown"
+      ],
+      "title": "State",
+      "type": "string"
+    },
+    "entry_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Entry At"
+    },
+    "exit_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Exit At"
+    },
+    "cpa_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cpa M"
+    },
+    "slant_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Slant M"
+    },
+    "bearing_deg": {
+      "anyOf": [
+        {
+          "exclusiveMaximum": 360,
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Bearing Deg"
+    },
+    "elevation_deg": {
+      "anyOf": [
+        {
+          "maximum": 90,
+          "minimum": -90,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Elevation Deg"
+    },
+    "uncertainty_s": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Uncertainty S"
+    },
+    "source_age_s": {
+      "minimum": 0,
+      "title": "Source Age S",
+      "type": "number"
+    }
+  },
+  "required": [
+    "aircraft_id",
+    "location_id",
+    "sector_id",
+    "state",
+    "source_age_s"
+  ],
+  "title": "Prediction",
+  "type": "object"
+}

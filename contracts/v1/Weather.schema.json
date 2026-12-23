@@ -1,0 +1,84 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "location_id": {
+      "title": "Location Id",
+      "type": "string"
+    },
+    "observed_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Observed At"
+    },
+    "source": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source"
+    },
+    "visibility_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Visibility M"
+    },
+    "cloud_base_m": {
+      "anyOf": [
+        {
+          "minimum": 0,
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cloud Base M"
+    },
+    "rating": {
+      "default": "unknown",
+      "enum": [
+        "good",
+        "limited",
+        "poor",
+        "night",
+        "unknown"
+      ],
+      "title": "Rating",
+      "type": "string"
+    },
+    "reasons": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+    }
+  },
+  "required": [
+    "location_id"
+  ],
+  "title": "Weather",
+  "type": "object"
+}
